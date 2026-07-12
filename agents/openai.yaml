@@ -1,0 +1,4 @@
+interface:
+  display_name: "中文创作者运营副驾驶"
+  short_description: "用 ChatGPT 完成选题、内容生产、账号研究与发布复盘"
+  default_prompt: "使用 $creator-ops-cn 把我的想法整理成一套可直接发布的中文自媒体内容。"
