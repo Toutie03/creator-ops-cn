@@ -1,6 +1,6 @@
 # creator-ops-cn
 
-一个面向中文创作者的 Codex Skill，使用 ChatGPT/Codex 自带的模型、网页、浏览器、文件和图片能力，完成账号定位、内容生产、公开研究、发布检查与数据复盘。
+一个面向中文创作者的 Agent Skill，使用 ChatGPT、Codex 或 Hermes 可用的模型、网页、浏览器、文件和图片能力，完成账号定位、内容生产、公开研究、发布检查与数据复盘。
 
 它适合小红书、抖音、公众号和朋友圈等中文内容场景，不依赖灵造 API、积分账户或额外的 OpenAI API Key。
 
@@ -22,19 +22,34 @@
 - 不建设爬虫，不绕过登录、验证码、风控或付费墙。
 - 不承诺爆款、涨粉或变现，不复刻其他创作者的具体表达。
 
-## 安装
+## 安装到 Hermes
 
-直接安装到 Codex Skill 目录：
+直接安装单个 Skill：
 
 ```bash
-git clone https://github.com/Toutie03/creator-ops-cn.git ~/.codex/skills/creator-ops-cn
+hermes skills install Toutie03/creator-ops-cn/skills/creator-ops-cn
 ```
 
-如果你希望把源码放在自己的项目目录，也可以克隆后创建符号链接：
+或者把本仓库作为 Hermes tap 添加，再安装：
 
 ```bash
-git clone https://github.com/Toutie03/creator-ops-cn.git /path/to/creator-ops-cn
-ln -s /path/to/creator-ops-cn ~/.codex/skills/creator-ops-cn
+hermes skills tap add Toutie03/creator-ops-cn
+hermes skills install Toutie03/creator-ops-cn/creator-ops-cn
+```
+
+安装后新开 Hermes 会话，或执行 `/reset`，再使用：
+
+```text
+/creator-ops-cn 帮我做 10 个面向 AI 新手的小红书选题。
+```
+
+## 安装到 Codex
+
+先克隆仓库，再把实际 Skill 目录链接到 Codex：
+
+```bash
+git clone https://github.com/Toutie03/creator-ops-cn.git ~/creator-ops-cn
+ln -s ~/creator-ops-cn/skills/creator-ops-cn ~/.codex/skills/creator-ops-cn
 ```
 
 安装后新建一个 Codex 任务，通过 `$creator-ops-cn` 显式调用；支持隐式触发的环境也可以直接描述任务。
@@ -74,17 +89,21 @@ ln -s /path/to/creator-ops-cn ~/.codex/skills/creator-ops-cn
 
 ```text
 creator-ops-cn/
-├── SKILL.md
-├── agents/
-│   └── openai.yaml
-└── references/
-    ├── benchmark-breakdown.md
-    ├── brand-distribution-knowledge.md
-    ├── content-production.md
-    ├── publish-review.md
-    ├── research-evidence.md
-    ├── strategy-positioning.md
-    └── visual-generation.md
+├── skills/
+│   └── creator-ops-cn/
+│       ├── SKILL.md
+│       ├── agents/
+│       │   └── openai.yaml
+│       └── references/
+│           ├── benchmark-breakdown.md
+│           ├── brand-distribution-knowledge.md
+│           ├── content-production.md
+│           ├── publish-review.md
+│           ├── research-evidence.md
+│           ├── strategy-positioning.md
+│           └── visual-generation.md
+├── LICENSE
+└── README.md
 ```
 
 `SKILL.md` 负责识别并路由任务，详细工作流按需从 `references/` 读取，避免每次调用都占用大量上下文。
